@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English - Learnova</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:#f4f7fc;}
+
+header{
+background:linear-gradient(135deg,#2563eb,#4f46e5);
+color:white;
+padding:70px 20px;
+text-align:center;
+}
+
+.container{width:90%;max-width:1200px;margin:auto;padding:40px 0;}
+
+.box{
+background:white;
+padding:25px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.video-box img{width:100%;border-radius:15px;}
+
+.watch-btn{
+display:inline-block;
+margin-top:20px;
+padding:14px 28px;
+background:#ef4444;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+}
+
+.option{
+display:block;
+padding:12px;
+margin:10px 0;
+background:#e5e7eb;
+border-radius:8px;
+cursor:pointer;
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+background:#22c55e;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+#timer{
+color:red;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇬🇧 English</h1>
+<p>Learn English Step by Step</p>
+</header>
+
+<div class="container">
+
+<div class="box">
+<h2>📚 Notes</h2>
+<p>Grammar, Vocabulary, Tenses</p>
+</div>
+
+<div class="box video-box">
+<h2>🎥 Video Class</h2>
+<img src="https://img.youtube.com/vi/O_3HgWYkWrI/maxresdefault.jpg">
+<br>
+<a class="watch-btn" href="https://youtu.be/O_3HgWYkWrI" target="_blank">Watch Video</a>
+</div>
+
+<div class="box">
+<h2>📝 Quiz</h2>
+
+<div id="q"></div>
+<div id="opt"></div>
+
+<h3 id="timer"></h3>
+
+<button onclick="next()">Next</button>
+</div>
+
+</div>
+
+<script>
+const quiz=[
+{q:"Opposite of Hot?",a:["Cold","Warm","Heat"],c:"Cold"},
+{q:"Past tense of Go?",a:["Went","Gone","Going"],c:"Went"},
+{q:"Article of Apple?",a:["An","A","The"],c:"An"},
+{q:"Synonym of Big?",a:["Large","Small","Tiny"],c:"Large"}
+];
+
+let i=0,score=0,time=10,t;
+
+function load(){
+clearInterval(t);
+time=10;
+
+let q=quiz[i];
+
+document.getElementById("q").innerHTML="<h3>"+q.q+"</h3>";
+document.getElementById("timer").innerHTML="⏱ "+time+"s";
+
+document.getElementById("opt").innerHTML=
+q.a.map(x=>`<div class='option' onclick="check('${x}')">${x}</div>`).join("");
+
+t=setInterval(()=>{
+time--;
+document.getElementById("timer").innerHTML="⏱ "+time+"s";
+if(time==0)next();
+},1000);
+}
+
+function check(ans){
+if(ans===quiz[i].c)score++;
+next();
+}
+
+function next(){
+clearInterval(t);
+i++;
+if(i<quiz.length)load();
+else document.body.innerHTML="🎉 Score: "+score+"/"+quiz.length;
+}
+
+load();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Quiz - Learnova</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f7fc;
+padding:20px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+h1{
+text-align:center;
+color:#2563eb;
+margin-bottom:20px;
+}
+
+#timer{
+text-align:center;
+font-size:24px;
+font-weight:bold;
+color:red;
+margin-bottom:20px;
+}
+
+.question{
+font-size:22px;
+margin-bottom:20px;
+}
+
+ul{
+list-style:none;
+}
+
+ul li{
+margin:12px 0;
+}
+
+label{
+cursor:pointer;
+font-size:18px;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+margin-top:20px;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.result{
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>⚛️ Physics Quiz</h1>
+
+<div id="timer">05:00</div>
+
+<div id="quiz">
+
+<h2 id="question" class="question"></h2>
+
+<ul>
+<li>
+<input type="radio" name="answer" id="a">
+<label id="a_text" for="a"></label>
+</li>
+
+<li>
+<input type="radio" name="answer" id="b">
+<label id="b_text" for="b"></label>
+</li>
+
+<li>
+<input type="radio" name="answer" id="c">
+<label id="c_text" for="c"></label>
+</li>
+
+<li>
+<input type="radio" name="answer" id="d">
+<label id="d_text" for="d"></label>
+</li>
+</ul>
+
+<button id="submit">Next Question</button>
+
+</div>
+
+</div>
+
+<script>
+
+const quizData = [
+
+{
+question:"SI unit of Force?",
+a:"Joule",
+b:"Newton",
+c:"Volt",
+d:"Watt",
+correct:"b"
+},
+
+{
+question:"SI unit of Work?",
+a:"Newton",
+b:"Pascal",
+c:"Joule",
+d:"Watt",
+correct:"c"
+},
+
+{
+question:"Speed is a?",
+a:"Vector",
+b:"Scalar",
+c:"Force",
+d:"Energy",
+correct:"b"
+},
+
+{
+question:"Unit of Power?",
+a:"Watt",
+b:"Joule",
+c:"Volt",
+d:"Ampere",
+correct:"a"
+},
+
+{
+question:"Acceleration due to gravity?",
+a:"8.9 m/s²",
+b:"9.8 m/s²",
+c:"10.8 m/s²",
+d:"11.8 m/s²",
+correct:"b"
+},
+
+{
+question:"Unit of Pressure?",
+a:"Pascal",
+b:"Newton",
+c:"Joule",
+d:"Watt",
+correct:"a"
+},
+
+{
+question:"Who discovered gravity?",
+a:"Einstein",
+b:"Newton",
+c:"Galileo",
+d:"Bohr",
+correct:"b"
+},
+
+{
+question:"Unit of Electric Current?",
+a:"Volt",
+b:"Ohm",
+c:"Ampere",
+d:"Watt",
+correct:"c"
+},
+
+{
+question:"Instrument used to measure current?",
+a:"Voltmeter",
+b:"Thermometer",
+c:"Ammeter",
+d:"Barometer",
+correct:"c"
+},
+
+{
+question:"Unit of Frequency?",
+a:"Pascal",
+b:"Hertz",
+c:"Newton",
+d:"Joule",
+correct:"b"
+}
+
+];
+
+const questionEl=document.getElementById("question");
+const a_text=document.getElementById("a_text");
+const b_text=document.getElementById("b_text");
+const c_text=document.getElementById("c_text");
+const d_text=document.getElementById("d_text");
+const submitBtn=document.getElementById("submit");
+
+let currentQuiz=0;
+let score=0;
+
+loadQuiz();
+
+function loadQuiz(){
+
+deselectAnswers();
+
+const current=quizData[currentQuiz];
+
+questionEl.innerText=current.question;
+a_text.innerText=current.a;
+b_text.innerText=current.b;
+c_text.innerText=current.c;
+d_text.innerText=current.d;
+}
+
+function deselectAnswers(){
+
+const answers=document.querySelectorAll("input[name='answer']");
+
+answers.forEach(answer=>{
+answer.checked=false;
+});
+
+}
+
+function getSelected(){
+
+const answers=document.querySelectorAll("input[name='answer']");
+
+let answer;
+
+answers.forEach(a=>{
+if(a.checked){
+answer=a.id;
+}
+});
+
+return answer;
+}
+
+submitBtn.addEventListener("click",()=>{
+
+const answer=getSelected();
+
+if(answer){
+
+if(answer===quizData[currentQuiz].correct){
+score++;
+}
+
+currentQuiz++;
+
+if(currentQuiz<quizData.length){
+
+loadQuiz();
+
+}else{
+
+let percentage=(score/quizData.length)*100;
+
+let grade="F";
+
+if(percentage>=80){
+grade="A+";
+}
+else if(percentage>=70){
+grade="A";
+}
+else if(percentage>=60){
+grade="A-";
+}
+else if(percentage>=50){
+grade="B";
+}
+
+document.getElementById("quiz").innerHTML=`
+
+<div class="result">
+
+🎉 Quiz Finished
+
+<br><br>
+
+Score: ${score}/${quizData.length}
+
+<br><br>
+
+Percentage: ${percentage.toFixed(1)}%
+
+<br><br>
+
+Grade: ${grade}
+
+</div>
+
+`;
+
+}
+
+}
+
+});
+
+let time=300;
+
+const timer=document.getElementById("timer");
+
+const countdown=setInterval(()=>{
+
+let minutes=Math.floor(time/60);
+let seconds=time%60;
+
+timer.innerHTML=
+`${minutes}:${seconds<10?"0":""}${seconds}`;
+
+time--;
+
+if(time<0){
+
+clearInterval(countdown);
+
+document.getElementById("quiz").innerHTML=`
+
+<div class="result">
+
+⏰ Time Over!
+
+<br><br>
+
+Score: ${score}/${quizData.length}
+
+</div>
+
+`;
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>

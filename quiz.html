@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnova Quiz Pro Max</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#eef5ff,#ffffff);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.quiz-box{
+background:white;
+width:700px;
+max-width:100%;
+padding:35px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.1);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#2563eb;
+}
+
+.timer{
+text-align:right;
+font-weight:bold;
+margin-bottom:15px;
+color:#ef4444;
+}
+
+.progress{
+height:12px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:#2563eb;
+transition:.4s;
+}
+
+.question{
+font-size:24px;
+font-weight:600;
+margin-bottom:20px;
+}
+
+.option{
+display:block;
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+background:#f3f4f6;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+.option:hover{
+background:#2563eb;
+color:white;
+}
+
+.correct{
+background:#22c55e !important;
+color:white;
+}
+
+.wrong{
+background:#ef4444 !important;
+color:white;
+}
+
+.next-btn{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:10px;
+cursor:pointer;
+display:none;
+}
+
+.result{
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+
+.score{
+font-size:45px;
+color:#2563eb;
+margin:20px 0;
+}
+</style>
+
+</head>
+<body>
+
+<div class="quiz-box">
+
+<h1>📘 Learnova Quiz Pro Max</h1>
+
+<div class="timer">
+⏱ Time Left: <span id="time">60</span>s
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div id="quiz">
+
+<div class="question" id="question"></div>
+
+<div id="answers"></div>
+
+<button
+class="next-btn"
+id="nextBtn"
+onclick="nextQuestion()">
+Next Question →
+</button>
+
+</div>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+q:"Water chemical formula?",
+a:["H2O","CO2","NaCl","O2"],
+c:"H2O"
+},
+
+{
+q:"Unit of Speed?",
+a:["kg","m/s","J","N"],
+c:"m/s"
+},
+
+{
+q:"Human heart has how many chambers?",
+a:["2","3","4","5"],
+c:"4"
+},
+
+{
+q:"Who developed relativity?",
+a:["Newton","Einstein","Tesla","Bohr"],
+c:"Einstein"
+},
+
+{
+q:"বাংলাদেশের রাজধানী?",
+a:["চট্টগ্রাম","সিলেট","ঢাকা","রাজশাহী"],
+c:"ঢাকা"
+}
+
+];
+
+let current = 0;
+let score = 0;
+let time = 60;
+
+const question =
+document.getElementById("question");
+
+const answers =
+document.getElementById("answers");
+
+const result =
+document.getElementById("result");
+
+function loadQuestion(){
+
+if(current >= quiz.length){
+showResult();
+return;
+}
+
+question.innerHTML =
+`${current+1}. ${quiz[current].q}`;
+
+answers.innerHTML = "";
+
+quiz[current].a.forEach(option=>{
+
+const btn =
+document.createElement("button");
+
+btn.classList.add("option");
+
+btn.innerText = option;
+
+btn.onclick = ()=>checkAnswer(option);
+
+answers.appendChild(btn);
+
+});
+
+}
+
+function checkAnswer(answer){
+
+const buttons =
+document.querySelectorAll(".option");
+
+buttons.forEach(btn=>{
+
+btn.disabled = true;
+
+if(btn.innerText === quiz[current].c){
+btn.classList.add("correct");
+}
+
+if(
+btn.innerText === answer &&
+answer !== quiz[current].c
+){
+btn.classList.add("wrong");
+}
+
+});
+
+if(answer === quiz[current].c){
+score++;
+}
+
+document.getElementById(
+"nextBtn"
+).style.display = "block";
+
+}
+
+function nextQuestion(){
+
+current++;
+
+let progress =
+(current / quiz.length) * 100;
+
+document.getElementById(
+"progressBar"
+).style.width =
+progress + "%";
+
+document.getElementById(
+"nextBtn"
+).style.display = "none";
+
+loadQuestion();
+
+}
+
+function showResult(){
+
+localStorage.setItem(
+"learnova_score",
+score
+);
+
+document.getElementById(
+"quiz"
+).style.display = "none";
+
+let percent =
+Math.round(
+(score / quiz.length) * 100
+);
+
+result.innerHTML = `
+
+🎉 Quiz Finished
+
+<div class="score">
+${score}/${quiz.length}
+</div>
+
+Percentage: ${percent}%<br><br>
+
+<a href="quiz.html"
+style="
+background:#2563eb;
+color:white;
+padding:12px 20px;
+border-radius:10px;
+text-decoration:none;">
+Play Again
+</a>
+
+`;
+
+}
+
+setInterval(()=>{
+
+time--;
+
+document.getElementById(
+"time"
+).innerText = time;
+
+if(time <= 0){
+showResult();
+}
+
+},1000);
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

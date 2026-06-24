@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology - Learnova</title>
+
+<style>
+body{margin:0;font-family:Segoe UI;background:#f4f7fc;}
+header{background:linear-gradient(135deg,#2563eb,#4f46e5);color:white;padding:70px;text-align:center;}
+.container{width:90%;margin:auto;padding:40px 0;}
+.box{background:white;padding:25px;border-radius:15px;margin-bottom:20px;}
+.video-box img{width:100%;border-radius:15px;}
+.watch-btn{display:inline-block;margin-top:20px;padding:14px 28px;background:red;color:white;border-radius:10px;text-decoration:none;}
+.option{padding:12px;margin:10px 0;background:#e5e7eb;border-radius:8px;cursor:pointer;}
+button{padding:12px 20px;background:#22c55e;color:white;border:none;border-radius:8px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🧬 Biology</h1>
+<p>Learn Biology Step by Step</p>
+</header>
+
+<div class="container">
+
+<div class="box">
+<h2>📚 Notes</h2>
+<p>Cell, DNA, Human body</p>
+</div>
+
+<div class="box video-box">
+<h2>🎥 Video</h2>
+<img src="https://img.youtube.com/vi/qsk8Hqe5aec/maxresdefault.jpg">
+<br>
+<a class="watch-btn" href="https://youtu.be/qsk8Hqe5aec" target="_blank">Watch Video</a>
+</div>
+
+<div class="box">
+<h2>📝 Quiz</h2>
+<div id="q"></div>
+<div id="opt"></div>
+<h3 id="timer"></h3>
+<button onclick="next()">Next</button>
+</div>
+
+</div>
+
+<script>
+const quiz=[
+{q:"Basic unit of life?",a:["Cell","Tissue","Organ"],c:"Cell"},
+{q:"DNA full form?",a:["Deoxyribo Nucleic Acid","Water","Protein"],c:"Deoxyribo Nucleic Acid"}
+];
+
+let i=0,score=0,time=10,t;
+
+function load(){
+clearInterval(t);time=10;
+let q=quiz[i];
+document.getElementById("q").innerHTML="<h3>"+q.q+"</h3>";
+document.getElementById("timer").innerText="⏱ "+time+"s";
+
+document.getElementById("opt").innerHTML=
+q.a.map(x=>`<div class='option' onclick="check('${x}')">${x}</div>`).join("");
+
+t=setInterval(()=>{
+time--;
+document.getElementById("timer").innerText="⏱ "+time+"s";
+if(time==0)next();
+},1000);
+}
+
+function check(a){if(a===quiz[i].c)score++;next();}
+function next(){clearInterval(t);i++;if(i<quiz.length)load();else document.body.innerHTML="Score:"+score;}
+load();
+</script>
+
+</body>
+</html>

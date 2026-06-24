@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math - Learnova</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:#f4f7fc;}
+
+header{
+background:linear-gradient(135deg,#2563eb,#4f46e5);
+color:white;
+padding:70px 20px;
+text-align:center;
+}
+
+.container{width:90%;max-width:1200px;margin:auto;padding:40px 0;}
+
+.box{
+background:white;
+padding:25px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.video-box img{width:100%;border-radius:15px;}
+
+.watch-btn{
+display:inline-block;
+margin-top:20px;
+padding:14px 28px;
+background:#ef4444;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+}
+
+.option{
+display:block;
+padding:12px;
+margin:10px 0;
+background:#e5e7eb;
+border-radius:8px;
+cursor:pointer;
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+background:#22c55e;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+#timer{
+color:red;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>➗ Math</h1>
+<p>Learn Math Step by Step</p>
+</header>
+
+<div class="container">
+
+<div class="box">
+<h2>📚 Notes</h2>
+<p>Algebra, Arithmetic, Basic Math</p>
+</div>
+
+<div class="box video-box">
+<h2>🎥 Video Class</h2>
+<img src="https://img.youtube.com/vi/e8EN7OO8tNU/maxresdefault.jpg">
+<br>
+<a class="watch-btn" href="https://youtu.be/e8EN7OO8tNU" target="_blank">Watch Video</a>
+</div>
+
+<div class="box">
+<h2>📝 Quiz</h2>
+
+<div id="q"></div>
+<div id="opt"></div>
+
+<h3 id="timer"></h3>
+
+<button onclick="next()">Next</button>
+</div>
+
+</div>
+
+<script>
+const quiz=[
+{q:"2 + 2 = ?",a:["3","4","5"],c:"4"},
+{q:"Square of 5?",a:["10","25","20"],c:"25"},
+{q:"10 ÷ 2 = ?",a:["2","5","10"],c:"5"},
+{q:"√81 = ?",a:["7","8","9"],c:"9"}
+];
+
+let i=0,score=0,time=10,t;
+
+function load(){
+clearInterval(t);
+time=10;
+
+let q=quiz[i];
+
+document.getElementById("q").innerHTML="<h3>"+q.q+"</h3>";
+document.getElementById("timer").innerHTML="⏱ "+time+"s";
+
+document.getElementById("opt").innerHTML=
+q.a.map(x=>`<div class='option' onclick="check('${x}')">${x}</div>`).join("");
+
+t=setInterval(()=>{
+time--;
+document.getElementById("timer").innerHTML="⏱ "+time+"s";
+if(time==0)next();
+},1000);
+}
+
+function check(ans){
+if(ans===quiz[i].c)score++;
+next();
+}
+
+function next(){
+clearInterval(t);
+i++;
+if(i<quiz.length)load();
+else document.body.innerHTML="🎉 Score: "+score+"/"+quiz.length;
+}
+
+load();
+</script>
+
+</body>
+</html>
